@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "catalog:update": "node scripts/update-catalog.mjs"
+    "catalog:update": "node scripts/update-catalog.mjs",
+    "catalog:details": "node scripts/fetch-details.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",
