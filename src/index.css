@@ -48,6 +48,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 16px);
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -57,7 +59,25 @@ body {
   color: var(--atomy-text);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+main,
+section,
+footer {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-size: 0.9em;
+}
+
+.final-cta-card {
+  padding: 40px;
 }
 
 img {
@@ -165,13 +185,15 @@ button {
   justify-content: center;
   gap: 8px;
   min-height: 44px;
+  max-width: 100%;
   padding: 0 20px;
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
   font-size: 14px;
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.2;
   white-space: nowrap;
+  text-align: center;
   transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
@@ -644,7 +666,8 @@ button {
 .search-box {
   position: relative;
   flex: 1;
-  min-width: 240px;
+  min-width: 0;
+  width: 100%;
 }
 
 .search-box svg {
@@ -976,12 +999,26 @@ button {
   gap: 20px;
 }
 
+.grid-2 > *,
+.grid-3 > *,
+.grid-4 > *,
+.hero__grid > *,
+.hemohim-grid > *,
+.reg-grid > *,
+.promo-banner > *,
+.step-item > *,
+.product-modal-grid > * {
+  min-width: 0;
+}
+
 .card {
   background: #fff;
   border: 1px solid var(--atomy-border);
   border-radius: var(--radius-lg);
   padding: 24px;
   box-shadow: var(--shadow-xs);
+  max-width: 100%;
+  min-width: 0;
 }
 
 .card--hover {
@@ -1256,19 +1293,21 @@ button {
 }
 
 .tree-node {
-  padding: 12px 20px;
+  padding: 12px 16px;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--atomy-blue);
   background: var(--atomy-surface-tint);
   color: var(--atomy-navy);
   text-align: center;
-  min-width: 180px;
+  width: 100%;
+  min-width: 0;
 }
 
 .tree-node--root {
   background: var(--atomy-navy);
   border-color: var(--atomy-navy);
   color: #fff;
+  max-width: 260px;
 }
 
 .tree-branches {
@@ -1277,6 +1316,7 @@ button {
   gap: 16px;
   width: 100%;
   max-width: 540px;
+  min-width: 0;
 }
 
 .tree-connector {
@@ -1610,19 +1650,33 @@ button {
   left: 50%;
   transform: translateX(-50%);
   bottom: 14px;
-  z-index: 55;
+  z-index: 80;
   width: max-content;
-  max-width: min(calc(100% - 32px), 460px);
-  background: rgba(255, 255, 255, 0.96);
+  max-width: min(calc(100vw - 24px), 440px);
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--atomy-border);
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-md);
   padding: 8px 10px 8px 16px;
   font-size: 12px;
+  line-height: 1.3;
   color: var(--atomy-text-secondary);
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
+}
+
+.cookie-toast__text {
+  min-width: 0;
+}
+
+.cookie-toast__btn {
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 0 14px;
 }
 
 /* Footer */
@@ -1777,7 +1831,67 @@ button {
     grid-template-columns: 1fr;
   }
   .promo-banner {
-    padding: 24px;
+    padding: 20px 16px;
+    border-radius: var(--radius-lg);
+  }
+  .promo-card {
+    padding: 18px 14px;
+  }
+  .final-cta-card {
+    padding: 24px 16px;
+  }
+  .card {
+    padding: 18px 14px;
+  }
+  .binary-box {
+    padding: 18px 14px;
+  }
+  .tree-branches {
+    gap: 10px;
+  }
+  .tree-node {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+  .step-item {
+    padding: 14px 12px;
+    gap: 10px;
+  }
+  .qr-card {
+    padding: 20px 14px;
+  }
+  .qr-card img {
+    width: min(196px, 100%);
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+  .bundle-items li,
+  .bundle-totals {
+    flex-wrap: wrap;
+  }
+  .price-switch {
+    width: 100%;
+    max-width: 100%;
+  }
+  .price-switch button {
+    flex: 1;
+    padding: 8px 6px;
+    font-size: 11.5px;
+    line-height: 1.2;
+  }
+  .toast {
+    max-width: calc(100vw - 24px);
+    text-align: center;
+    bottom: calc(var(--mobile-bar-h) + 18px + env(safe-area-inset-bottom));
+  }
+  .btn,
+  .btn--lg {
+    white-space: normal;
+    padding: 10px 18px;
+  }
+  .btn--lg {
+    min-height: 46px;
+    font-size: 14px;
   }
   .header__reg-desktop {
     display: none;
@@ -1788,21 +1902,29 @@ button {
     right: 8px;
     bottom: 8px;
   }
+  /* Hide floating TG FAB on mobile — bottom tabbar already has dedicated "Юлия" TG tab */
   .fab-tg {
-    bottom: calc(var(--mobile-bar-h) + 14px + env(safe-area-inset-bottom));
-    right: 14px;
-    width: 48px;
-    height: 48px;
+    display: none;
   }
   .cookie-toast {
-    bottom: calc(var(--mobile-bar-h) + 8px + env(safe-area-inset-bottom));
-    left: 12px;
-    right: 12px;
+    bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom));
+    left: 0;
+    right: 0;
     transform: none;
-    width: auto;
-    max-width: none;
-    border-radius: var(--radius-md);
-    padding: 8px 10px 8px 12px;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 14px 14px 0 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    padding: 9px 14px;
+    font-size: 12px;
+    gap: 10px;
+    box-shadow: 0 -4px 18px rgba(16, 58, 78, 0.08);
+  }
+  .cookie-toast__btn {
+    min-height: 32px;
+    padding: 0 14px;
   }
   .mobile-tabbar {
     position: fixed;

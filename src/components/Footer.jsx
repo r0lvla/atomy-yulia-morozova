@@ -96,18 +96,18 @@ export default function Footer() {
       </footer>
 
       {!cookieOk && (
-        <div className="cookie-toast">
-          <span>
-            Используем только технические cookie (корзина).{' '}
+        <div className="cookie-toast" role="region" aria-label="Уведомление о cookie">
+          <span className="cookie-toast__text">
+            Cookie только для корзины.{' '}
             <button
               type="button"
               onClick={() => setLegalModal('privacy')}
-              style={{ border: 0, background: 'none', padding: 0, color: 'var(--atomy-blue-dark)', textDecoration: 'underline', fontSize: 12 }}
+              style={{ border: 0, background: 'none', padding: 0, color: 'var(--atomy-blue-dark)', textDecoration: 'underline', fontSize: 'inherit' }}
             >
               Подробнее
             </button>
           </span>
-          <button type="button" className="btn btn--primary btn--sm" onClick={acceptCookie}>
+          <button type="button" className="btn btn--primary btn--sm cookie-toast__btn" onClick={acceptCookie}>
             Ок
           </button>
         </div>

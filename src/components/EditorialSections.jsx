@@ -416,7 +416,7 @@ export function FinalCtaSection({ onOpenCart }) {
   return (
     <section className="section">
       <div className="container">
-        <div className="card reveal" style={{ padding: 40, textAlign: 'center', background: 'linear-gradient(180deg, #f3fbff 0%, #ffffff 100%)', borderColor: 'rgba(0,181,239,0.28)' }}>
+        <div className="card final-cta-card reveal" style={{ textAlign: 'center', background: 'linear-gradient(180deg, #f3fbff 0%, #ffffff 100%)', borderColor: 'rgba(0,181,239,0.28)' }}>
           <h2 style={{ margin: '0 0 10px', fontSize: 'clamp(26px, 3.2vw, 38px)', color: 'var(--atomy-navy)' }}>
             Готовы попробовать Atomy без переплат?
           </h2>
