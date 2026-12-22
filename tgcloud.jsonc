@@ -1,0 +1,21 @@
+{
+  // Telegram Serverless config — deploy with: npx tgcloud login && npx tgcloud migrate && npx tgcloud push
+  // Note: fill owner_chat_id in BotFather/env or tgcloud KV key "config:owner_chat_id"
+  "static": {
+    "source": "dist",
+    "spa": true,
+    "immutable": ["/assets/*"],
+    "headers": [
+      {
+        "path": "/*",
+        "set": {
+          "Referrer-Policy": "no-referrer"
+        }
+      }
+    ]
+  },
+  "schedules": [
+    // Example daily UTC reminder hook (optional)
+    // { "cron": "0 7 * * *", "task": "tasks/dailyDigest" }
+  ]
+}

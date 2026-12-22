@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" fill="none">
+  <g stroke="#666666" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+    <!-- Central stems -->
+    <path d="M210 250 C208 205 206 165 204 126" stroke-width="1.6"/>
+    <path d="M207 195 C178 164 148 134 118 106" stroke-width="1.2"/>
+    <path d="M208 188 C236 156 266 128 302 104" stroke-width="1.2"/>
+    <path d="M205 150 C176 124 152 94 134 62" stroke-width="1.05"/>
+    <path d="M205 148 C234 120 258 92 276 58" stroke-width="1.05"/>
+    <!-- Left compound umbel rays -->
+    <path d="M118 106 L86 80 M118 106 L96 72 M118 106 L112 68 M118 106 L128 70 M118 106 L142 78 M118 106 L82 94" stroke-width="0.85"/>
+    <!-- Right compound umbel rays -->
+    <path d="M302 104 L274 78 M302 104 L286 70 M302 104 L302 66 M302 104 L320 70 M302 104 L334 78 M302 104 L340 94" stroke-width="0.85"/>
+    <!-- Top central umbel rays -->
+    <path d="M204 126 L172 68 M204 126 L186 58 M204 126 L204 54 M204 126 L222 58 M204 126 L236 68 M204 126 L160 84 M204 126 L248 84" stroke-width="0.9"/>
+    <!-- Small upper florets -->
+    <circle cx="86" cy="79" r="5.5" stroke-width="0.8"/><circle cx="86" cy="79" r="1.4" fill="#EF5B2A" stroke="none"/>
+    <circle cx="96" cy="71" r="6" stroke-width="0.8"/><circle cx="96" cy="71" r="1.4" fill="#666666" stroke="none"/>
+    <circle cx="112" cy="67" r="6.5" stroke-width="0.85"/><circle cx="112" cy="67" r="1.5" fill="#EF5B2A" stroke="none"/>
+    <circle cx="128" cy="69" r="5.5" stroke-width="0.8"/><circle cx="128" cy="69" r="1.3" fill="#666666" stroke="none"/>
+    <circle cx="142" cy="77" r="5" stroke-width="0.8"/><circle cx="142" cy="77" r="1.2" fill="#EF5B2A" stroke="none"/>
+    <circle cx="82" cy="94" r="4.5" stroke-width="0.75"/><circle cx="82" cy="94" r="1.2" fill="#666666" stroke="none"/>
+
+    <circle cx="172" cy="67" r="6.5" stroke-width="0.85"/><circle cx="172" cy="67" r="1.6" fill="#EF5B2A" stroke="none"/>
+    <circle cx="186" cy="57" r="7" stroke-width="0.9"/><circle cx="186" cy="57" r="1.6" fill="#666666" stroke="none"/>
+    <circle cx="204" cy="52" r="8" stroke-width="0.95"/><circle cx="204" cy="52" r="1.9" fill="#EF5B2A" stroke="none"/>
+    <circle cx="222" cy="57" r="7" stroke-width="0.9"/><circle cx="222" cy="57" r="1.6" fill="#666666" stroke="none"/>
+    <circle cx="236" cy="67" r="6.5" stroke-width="0.85"/><circle cx="236" cy="67" r="1.6" fill="#EF5B2A" stroke="none"/>
+    <circle cx="160" cy="83" r="5" stroke-width="0.75"/>
+    <circle cx="248" cy="83" r="5" stroke-width="0.75"/>
+
+    <circle cx="274" cy="77" r="5" stroke-width="0.8"/><circle cx="274" cy="77" r="1.2" fill="#EF5B2A" stroke="none"/>
+    <circle cx="286" cy="69" r="5.5" stroke-width="0.8"/><circle cx="286" cy="69" r="1.3" fill="#666666" stroke="none"/>
+    <circle cx="302" cy="65" r="6.5" stroke-width="0.85"/><circle cx="302" cy="65" r="1.5" fill="#EF5B2A" stroke="none"/>
+    <circle cx="320" cy="69" r="6" stroke-width="0.8"/><circle cx="320" cy="69" r="1.4" fill="#666666" stroke="none"/>
+    <circle cx="334" cy="77" r="5.5" stroke-width="0.8"/><circle cx="334" cy="77" r="1.4" fill="#EF5B2A" stroke="none"/>
+    <circle cx="340" cy="93" r="4.5" stroke-width="0.75"/>
+
+    <!-- Umbel sub-floret dots -->
+    <g fill="#666666" stroke="none" opacity="0.65">
+      <circle cx="182" cy="53" r="1"/><circle cx="190" cy="54" r="1"/><circle cx="200" cy="48" r="1.1"/><circle cx="208" cy="48" r="1.1"/>
+      <circle cx="200" cy="56" r="1"/><circle cx="208" cy="56" r="1"/><circle cx="218" cy="54" r="1"/><circle cx="226" cy="54" r="1"/>
+      <circle cx="109" cy="63" r="0.9"/><circle cx="115" cy="63" r="0.9"/><circle cx="299" cy="61" r="0.9"/><circle cx="305" cy="61" r="0.9"/>
+    </g>
+
+    <!-- Characteristic serrated Angelica gigas leaves -->
+    <path d="M206 206 C178 202 150 214 134 226 C152 228 180 224 206 210 Z" stroke-width="0.95"/>
+    <path d="M206 208 C178 214 156 218 138 225" stroke-width="0.65"/>
+    <path d="M208 202 C236 196 266 204 288 220 C268 224 238 220 208 207 Z" stroke-width="0.95"/>
+    <path d="M208 204 C236 208 260 213 282 219" stroke-width="0.65"/>
+    <path d="M180 168 C154 168 128 178 112 192 C132 194 158 186 180 171 Z" stroke-width="0.85"/>
+    <path d="M236 164 C264 160 292 168 310 182 C290 184 262 178 236 168 Z" stroke-width="0.85"/>
+    <path d="M196 142 C178 132 158 132 142 138 C158 148 178 148 196 144 Z" stroke-width="0.8"/>
+    <path d="M214 140 C234 128 254 128 270 135 C254 146 234 146 214 142 Z" stroke-width="0.8"/>
+    <!-- Leaf side veins -->
+    <path d="M168 212 L156 206 M180 210 L170 203 M158 218 L148 214 M246 208 L260 201 M234 205 L246 198 M258 213 L272 209" stroke-width="0.55" opacity="0.7"/>
+    <!-- Upper buds -->
+    <circle cx="134" cy="60" r="4" stroke-width="0.8"/><circle cx="276" cy="56" r="4" stroke-width="0.8"/>
+    <path d="M134 64 L126 54 M134 64 L142 52 M276 60 L268 50 M276 60 L284 48" stroke-width="0.7"/>
+    <!-- Fine root base line -->
+    <path d="M196 250 L224 250" stroke-width="0.9" opacity="0.4"/>
+  </g>
+</svg>
