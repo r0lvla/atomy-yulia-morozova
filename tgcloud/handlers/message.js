@@ -1,5 +1,6 @@
 import { db, api, kv } from 'tgcloud';
-import { subscribers } from '../schema.js';
+import { orders, subscribers } from '../schema.js';
+import { addAdminChatId, getAdminChatIds, isAdmin } from '../lib/admins.js';
 import { EASYREG_URL, SPONSOR_ID } from '../lib/format.js';
 
 export default async function handleMessage(update) {
@@ -26,17 +27,38 @@ export default async function handleMessage(update) {
     }
   }
 
-  // Secret owner binding: owner sends "/bind_owner <secret>" once
-  if (text.startsWith('/bind_owner')) {
+  // Secret multi-admin binding (Roma + Yulia + optional shared group).
+  // Supports both /bind_admin <secret> and legacy /bind_owner <secret>.
+  if (text.startsWith('/bind_admin') || text.startsWith('/bind_owner')) {
     const [, provided] = text.split(/\s+/);
     const expected = await kv.get('config:owner_bind_secret');
     if (expected && provided === expected) {
-      await kv.set('config:owner_chat_id', String(chatId));
+      const admins = await addAdminChatId(kv, chatId);
       await api.sendMessage({
         chat_id: chatId,
-        text: 'Готово! Этот чат привязан для получения заявок с сайта Atomy — Юлия Морозова.',
+        text: `Готово! Этот чат добавлен в админы (всего: ${admins.length}). Сюда будут приходить заявки с сайта Atomy — Юлия Морозова.`,
       });
     }
+    return;
+  }
+
+  // Admin-only stats command
+  if (text.startsWith('/stats')) {
+    const allowed = await isAdmin(kv, chatId, user?.id);
+    if (!allowed) return;
+    const allSubs = await db.select({ id: subscribers.id }).from(subscribers);
+    const allOrders = await db.select({ id: orders.id, status: orders.status }).from(orders);
+    const newOrders = allOrders.filter((o) => o.status === 'new').length;
+    const admins = await getAdminChatIds(kv);
+    await api.sendMessage({
+      chat_id: chatId,
+      parse_mode: 'HTML',
+      text:
+        `<b>Сводка бота Atomy</b>\n` +
+        `Подписчиков: <b>${allSubs.length}</b>\n` +
+        `Заявок всего: <b>${allOrders.length}</b> (новых: <b>${newOrders}</b>)\n` +
+        `Админ-чатов: <b>${admins.length}</b>`,
+    });
     return;
   }
 
@@ -52,7 +74,7 @@ export default async function handleMessage(update) {
     return;
   }
 
-  const appUrl = (await kv.get('config:mini_app_url')) || '';
+  const appUrl = (await kv.get('config:mini_app_url')) || 'https://atomy-yulia-morozova.vercel.app';
   const keyboard = [
     ...(appUrl ? [[{ text: 'Открыть каталог Atomy', web_app: { url: appUrl } }]] : []),
     [{ text: 'Бесплатная регистрация (ID 41847547)', url: EASYREG_URL }],

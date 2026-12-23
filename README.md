@@ -43,4 +43,5 @@ npm run build    # продакшн-сборка в dist/
      npx tgcloud migrate
      npx tgcloud push
      ```
-   - Задайте в KV ключи `config:owner_bind_secret`, `config:mini_app_url` (и `config:channel_id` для автоподтяжки постов). Отправьте боту `/bind_owner <секрет>` от лица Юлии — заявки из Mini App полетят прямо ей в Telegram!
+   - Задайте в KV ключи `config:owner_bind_secret`, `config:mini_app_url` (и `config:channel_id` для автоподтяжки постов).
+   - **Мульти-админ (ты + Юлия):** отправьте боту `/bind_admin <секрет>` с обоих аккаунтов (или из общей рабочей группы) — заявки с кнопками «В работу / Готово» и команда `/stats` будут доступны обоим!

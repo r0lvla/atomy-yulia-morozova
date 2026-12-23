@@ -1,5 +1,6 @@
 import { db, api, kv } from 'tgcloud';
 import { orders } from '../schema.js';
+import { getAdminChatIds } from '../lib/admins.js';
 import { formatOrderMessage } from '../lib/format.js';
 
 export default async function createOrder(input, ctx) {
@@ -37,22 +38,27 @@ export default async function createOrder(input, ctx) {
   };
 
   const [inserted] = await db.insert(orders).values(orderRow).returning({ id: orders.id });
-  const ownerChatId = await kv.get('config:owner_chat_id');
+  const adminChatIds = await getAdminChatIds(kv);
+  const messageText = formatOrderMessage({ ...orderRow, id: inserted.id }, normalized);
 
-  if (ownerChatId) {
-    await api.sendMessage({
-      chat_id: ownerChatId,
-      parse_mode: 'HTML',
-      text: formatOrderMessage({ ...orderRow, id: inserted.id }, normalized),
-      reply_markup: {
-        inline_keyboard: [
-          [
-            { text: 'В работу', callback_data: `order_accept:${inserted.id}` },
-            { text: 'Готово', callback_data: `order_done:${inserted.id}` },
+  for (const chatId of adminChatIds) {
+    try {
+      await api.sendMessage({
+        chat_id: chatId,
+        parse_mode: 'HTML',
+        text: messageText,
+        reply_markup: {
+          inline_keyboard: [
+            [
+              { text: 'В работу', callback_data: `order_accept:${inserted.id}` },
+              { text: 'Готово', callback_data: `order_done:${inserted.id}` },
+            ],
           ],
-        ],
-      },
-    });
+        },
+      });
+    } catch {
+      // Keep notifying remaining admins if one chat blocked the bot
+    }
   }
 
   return {
