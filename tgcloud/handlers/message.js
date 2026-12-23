@@ -77,7 +77,7 @@ export default async function handleMessage(update) {
   const appUrl = (await kv.get('config:mini_app_url')) || 'https://atomy-yulia-morozova.vercel.app';
   const keyboard = [
     ...(appUrl ? [[{ text: 'Открыть каталог Atomy', web_app: { url: appUrl } }]] : []),
-    [{ text: 'Бесплатная регистрация (ID 41847547)', url: EASYREG_URL }],
+    [{ text: 'Бесплатная регистрация', url: EASYREG_URL }],
   ];
 
   await api.sendMessage({

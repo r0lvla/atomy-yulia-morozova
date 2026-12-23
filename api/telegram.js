@@ -116,7 +116,7 @@ export default async function handler(req, res) {
         reply_markup: {
           inline_keyboard: [
             [{ text: 'Открыть каталог Atomy', web_app: { url: appUrl } }],
-            [{ text: 'Бесплатная регистрация (ID 41847547)', url: EASYREG_URL }],
+            [{ text: 'Бесплатная регистрация', url: EASYREG_URL }],
             [{ text: 'Написать Юлии (@j00n78)', url: YULIA_TG_URL }],
           ],
         },
