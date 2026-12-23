@@ -3,6 +3,7 @@ import { Check, Copy, ExternalLink, Info, Loader2, Package, ShoppingCart, X } fr
 import { siteConfig } from '../config/siteConfig';
 import { copyToClipboard, formatPv, formatRub, getAtomyProductUrl } from '../lib/format';
 import { hapticLight, openExternal } from '../lib/telegram';
+import { trackGoal } from '../lib/metrika';
 
 let detailsCachePromise = null;
 function loadDetailsMap() {
@@ -192,7 +193,10 @@ export default function ProductModal({ product, onClose, onAddToCart, onNotify }
                 <button
                   type="button"
                   className="btn btn--outline-blue btn--sm"
-                  onClick={() => openExternal(siteConfig.owner.easyRegUrl)}
+                  onClick={() => {
+                    trackGoal('click_register', { place: 'product_modal', sku: product.sku });
+                    openExternal(siteConfig.owner.easyRegUrl);
+                  }}
                 >
                   Регистрация · 0 ₽
                 </button>

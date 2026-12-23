@@ -9,6 +9,7 @@ import {
   getTelegramContactUrl,
 } from '../lib/format';
 import { callServerless, getTelegramUser, hapticSuccess, isInsideTelegram, openExternal } from '../lib/telegram';
+import { trackGoal } from '../lib/metrika';
 
 export default function CartDrawer({ open, items, onClose, onChangeQty, onRemove, onClear, onNotify }) {
   const tgUser = getTelegramUser();
@@ -37,6 +38,7 @@ export default function CartDrawer({ open, items, onClose, onChangeQty, onRemove
 
   const handleSendOrder = async () => {
     if (!items.length || sending) return;
+    trackGoal('send_order_tg', { itemsCount: items.length, totalMember, totalPv });
     setSending(true);
     try {
       // 1. Inside Telegram Mini App with tgcloud backend -> direct RPC + SQLite + instant push to Yulia!
@@ -250,7 +252,10 @@ export default function CartDrawer({ open, items, onClose, onChangeQty, onRemove
               <button
                 type="button"
                 className="btn btn--outline-blue btn--sm"
-                onClick={() => openExternal(siteConfig.owner.easyRegUrl)}
+                onClick={() => {
+                  trackGoal('click_register', { place: 'cart' });
+                  openExternal(siteConfig.owner.easyRegUrl);
+                }}
               >
                 Оформить самому (ID)
               </button>

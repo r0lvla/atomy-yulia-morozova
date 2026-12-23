@@ -21,6 +21,7 @@ import {
 import { siteConfig } from '../config/siteConfig';
 import { getTelegramContactUrl } from '../lib/format';
 import { openExternal } from '../lib/telegram';
+import { trackGoal } from '../lib/metrika';
 
 export function CompareSection() {
   return (
@@ -335,7 +336,14 @@ export function ConsultantSection() {
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
               {tgUrl && (
-                <button type="button" className="btn btn--primary" onClick={() => openExternal(tgUrl)}>
+                <button
+                  type="button"
+                  className="btn btn--primary"
+                  onClick={() => {
+                    trackGoal('click_telegram', { place: 'consultant' });
+                    openExternal(tgUrl);
+                  }}
+                >
                   <Send size={15} /> Telegram
                 </button>
               )}
@@ -352,7 +360,10 @@ export function ConsultantSection() {
               <button
                 type="button"
                 className="btn btn--outline-blue"
-                onClick={() => openExternal(owner.easyRegUrl)}
+                onClick={() => {
+                  trackGoal('click_register', { place: 'consultant' });
+                  openExternal(owner.easyRegUrl);
+                }}
               >
                 Регистрация · ID {owner.sponsorId}
               </button>

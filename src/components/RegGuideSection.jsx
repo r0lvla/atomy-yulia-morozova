@@ -3,6 +3,7 @@ import { CheckCircle2, Copy, ExternalLink, MapPin, Phone, ShieldCheck } from 'lu
 import { siteConfig } from '../config/siteConfig';
 import { copyToClipboard } from '../lib/format';
 import { openExternal } from '../lib/telegram';
+import { trackGoal } from '../lib/metrika';
 
 export default function RegGuideSection({ onNotify }) {
   const { owner, pickupCenter } = siteConfig;
@@ -129,7 +130,10 @@ export default function RegGuideSection({ onNotify }) {
             <button
               type="button"
               className="btn btn--primary btn--lg btn--full"
-              onClick={() => openExternal(owner.easyRegUrl)}
+              onClick={() => {
+                trackGoal('click_register', { place: 'reg_qr' });
+                openExternal(owner.easyRegUrl);
+              }}
             >
               Перейти на m.atomy.ru <ExternalLink size={16} />
             </button>

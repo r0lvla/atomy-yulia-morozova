@@ -2,6 +2,7 @@ import React from 'react';
 import { LayoutGrid, Search, Send, ShoppingBag } from 'lucide-react';
 import { getTelegramContactUrl } from '../lib/format';
 import { openExternal } from '../lib/telegram';
+import { trackGoal } from '../lib/metrika';
 
 export default function MobileTabBar({ cartCount, onOpenCart }) {
   const tgUrl = getTelegramContactUrl('Здравствуйте, Юлия! Вопрос по Atomy.');
@@ -20,7 +21,10 @@ export default function MobileTabBar({ cartCount, onOpenCart }) {
         <button
           type="button"
           className="fab-tg"
-          onClick={() => openExternal(tgUrl)}
+          onClick={() => {
+            trackGoal('click_telegram', { place: 'fab' });
+            openExternal(tgUrl);
+          }}
           aria-label="Написать Юлии в Telegram"
           title="Написать Юлии в Telegram"
         >

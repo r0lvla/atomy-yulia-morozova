@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowLeft, ShoppingCart, Sparkles, X } from 'lucide-react';
 import { QUIZ_STEPS } from '../data/staticContent';
 import { formatPv, formatRub } from '../lib/format';
+import { trackGoal } from '../lib/metrika';
 
 export default function QuizModal({ open, products, onClose, onAddMany }) {
   const [stepIdx, setStepIdx] = useState(0);
@@ -100,7 +101,11 @@ export default function QuizModal({ open, products, onClose, onAddMany }) {
                   type="button"
                   className={`quiz-option ${answers[currentStep.id] === opt.value ? 'is-selected' : ''}`}
                   onClick={() => {
-                    setAnswers((prev) => ({ ...prev, [currentStep.id]: opt.value }));
+                    const nextAnswers = { ...answers, [currentStep.id]: opt.value };
+                    setAnswers(nextAnswers);
+                    if (stepIdx + 1 >= QUIZ_STEPS.length) {
+                      trackGoal('quiz_complete', { goal: nextAnswers.goal, budget: nextAnswers.budget });
+                    }
                     setStepIdx((s) => s + 1);
                   }}
                 >

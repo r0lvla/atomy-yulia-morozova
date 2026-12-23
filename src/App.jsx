@@ -26,6 +26,7 @@ import MobileTabBar from './components/MobileTabBar';
 import { siteConfig } from './config/siteConfig';
 import catalogData from './data/catalog.json';
 import { initTelegramApp, openExternal } from './lib/telegram';
+import { trackGoal } from './lib/metrika';
 
 const CART_KEY = 'atomy_yulia_cart_v1';
 
@@ -106,6 +107,7 @@ export default function App() {
   const cartCount = useMemo(() => cart.reduce((s, i) => s + i.qty, 0), [cart]);
 
   const addToCart = (product) => {
+    trackGoal('add_to_cart', { sku: product.sku });
     setCart((prev) => {
       const idx = prev.findIndex((i) => i.sku === product.sku);
       if (idx >= 0) {
@@ -150,7 +152,10 @@ export default function App() {
     <div id="top">
       <Header
         cartCount={cartCount}
-        onOpenCart={() => setCartOpen(true)}
+        onOpenCart={() => {
+          trackGoal('open_cart');
+          setCartOpen(true);
+        }}
         onOpenQuiz={() => setQuizOpen(true)}
       />
 
@@ -173,7 +178,10 @@ export default function App() {
                 <button
                   type="button"
                   className="btn btn--primary btn--lg"
-                  onClick={() => openExternal(siteConfig.owner.easyRegUrl)}
+                  onClick={() => {
+                    trackGoal('click_register', { place: 'hero' });
+                    openExternal(siteConfig.owner.easyRegUrl);
+                  }}
                 >
                   Зарегистрироваться · 0 ₽ <ExternalLink size={16} />
                 </button>
@@ -210,7 +218,10 @@ export default function App() {
           cartMap={cartMap}
           priceMode={priceMode}
           onChangePriceMode={setPriceMode}
-          onOpenProduct={(p) => setSelectedProduct(p)}
+          onOpenProduct={(p) => {
+            trackGoal('open_product', { sku: p.sku });
+            setSelectedProduct(p);
+          }}
           onAddToCart={addToCart}
         />
 
@@ -222,7 +233,10 @@ export default function App() {
 
         <HemoHimSection
           products={products}
-          onOpenProduct={(p) => setSelectedProduct(p)}
+          onOpenProduct={(p) => {
+            trackGoal('open_product', { sku: p.sku });
+            setSelectedProduct(p);
+          }}
           onAddToCart={addToCart}
         />
 

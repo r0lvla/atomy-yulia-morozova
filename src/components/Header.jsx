@@ -3,6 +3,7 @@ import { Menu, ShoppingBag, X, Send, Sparkles } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { openExternal } from '../lib/telegram';
 import { getTelegramContactUrl } from '../lib/format';
+import { trackGoal } from '../lib/metrika';
 
 const NAV_LINKS = [
   { href: '#catalog', label: 'Каталог' },
@@ -77,7 +78,10 @@ export default function Header({ cartCount, onOpenCart, onOpenQuiz }) {
             <button
               type="button"
               className="btn btn--primary btn--sm header__reg-desktop"
-              onClick={() => openExternal(siteConfig.owner.easyRegUrl)}
+              onClick={() => {
+                trackGoal('click_register', { place: 'header' });
+                openExternal(siteConfig.owner.easyRegUrl);
+              }}
             >
               Регистрация · 0 ₽
             </button>
@@ -132,7 +136,10 @@ export default function Header({ cartCount, onOpenCart, onOpenQuiz }) {
               <button
                 type="button"
                 className="btn btn--primary btn--full"
-                onClick={() => openExternal(siteConfig.owner.easyRegUrl)}
+                onClick={() => {
+                  trackGoal('click_register', { place: 'mobile_menu' });
+                  openExternal(siteConfig.owner.easyRegUrl);
+                }}
               >
                 Регистрация · ID {siteConfig.owner.sponsorId}
               </button>
@@ -140,7 +147,10 @@ export default function Header({ cartCount, onOpenCart, onOpenQuiz }) {
                 <button
                   type="button"
                   className="btn btn--outline btn--full"
-                  onClick={() => openExternal(tgUrl)}
+                  onClick={() => {
+                    trackGoal('click_telegram', { place: 'mobile_menu' });
+                    openExternal(tgUrl);
+                  }}
                 >
                   <Send size={15} />
                   Написать в Telegram

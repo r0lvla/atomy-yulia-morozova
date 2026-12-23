@@ -4,6 +4,7 @@ import { BINARY_STEPS, REWARD_TYPES } from '../data/staticContent';
 import { siteConfig } from '../config/siteConfig';
 import { getTelegramContactUrl } from '../lib/format';
 import { openExternal } from '../lib/telegram';
+import { trackGoal } from '../lib/metrika';
 
 export default function BusinessSection() {
   const [stepIdx, setStepIdx] = useState(0);
@@ -88,14 +89,20 @@ export default function BusinessSection() {
               <button
                 type="button"
                 className="btn btn--primary"
-                onClick={() => openExternal(partnerTgUrl || siteConfig.owner.easyRegUrl)}
+                onClick={() => {
+                  trackGoal('click_telegram', { place: 'business' });
+                  openExternal(partnerTgUrl || siteConfig.owner.easyRegUrl);
+                }}
               >
                 <Users size={16} /> Хочу в команду Юлии
               </button>
               <button
                 type="button"
                 className="btn btn--outline"
-                onClick={() => openExternal(siteConfig.owner.easyRegUrl)}
+                onClick={() => {
+                  trackGoal('click_register', { place: 'business' });
+                  openExternal(siteConfig.owner.easyRegUrl);
+                }}
               >
                 Стать участником · 0 ₽
               </button>
