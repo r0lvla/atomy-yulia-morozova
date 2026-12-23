@@ -50,6 +50,23 @@ export const siteConfig = {
     enableHero3D: true,
   },
 
+  // Слот для периодических акций в 3D-окне Hero (пока выключен — показывается стандартная R00227)
+  // Регламент качества 3D и подключения: src/components/hero3d/PROMO_3D_SPEC.md
+  heroPromo: {
+    enabled: false,
+    id: '', // например 'promo-hemohim-2027-01'
+    sku: 'R00227', // SKU акционного товара (для карточки, цены, PV и 2D-fallback)
+    modelId: 'r00227', // ключ 3D-модели товара
+    badge: 'Акция', // верхняя плашка в 3D-окне
+    title: 'Atomy Absolute CellActive Ampoule · R00227', // нижний заголовок
+    subtitle: 'Официальный каталог с двумя ценами и баллами PV', // краткое описание акции
+    ctaLabel: 'Подробнее', // кнопка перехода к полному описанию
+    ctaTarget: '#R00227', // '#SKU' (открыть карточку), '#promo' (отдельное окно акции) или URL
+    fullDescription: '', // полный текст условий акции (даты, условия участия, выгода)
+    endsAt: '', // опционально ISO-дата окончания, например '2027-01-31'
+    glowAccent: '#00b5ef', // цвет подсветки акционного товара (для HemoHIM — '#ef5b2a')
+  },
+
   media: {
     // Официальная видео-презентация (можно вставить свой Kinescope/YouTube/RuTube ID)
     videoEmbedUrl: '', // например 'https://kinescope.io/embed/...' или 'https://www.youtube.com/embed/...'
