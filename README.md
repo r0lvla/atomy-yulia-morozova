@@ -33,15 +33,16 @@ npm run build    # продакшн-сборка в dist/
 ```
 
 ## Гибридный деплой ($0/мес)
-1. **Основной сайт (GitHub Pages, без VPN в РФ):** `https://r0lvla.github.io/atomy-yulia-morozova/` — автодеплой из ветки `main` через `.github/workflows/deploy-pages.yml` (`base: './'`).
-2. **Telegram Mini App + Бот (`tgcloud` / временный webhook `api/telegram.js`):**
-   - В `@BotFather` укажите **GitHub Pages URL** (`https://r0lvla.github.io/atomy-yulia-morozova/`) как Web App / Mini App URL.
-   - Временный обработчик webhook `api/telegram.js` может работать на Vercel (общается только с серверами Telegram, клиенту VPN не нужен) и открывает Mini App на GitHub Pages.
+1. **Основной сайт (Yandex Cloud Object Storage, быстро и без VPN в РФ):** `https://atomy-yulia-spb.website.yandexcloud.net` (бакет `atomy-yulia-spb`, класс `Standard`, `1 ГБ`, загрузка `dist/`).
+2. **Зеркало (GitHub Pages):** `https://r0lvla.github.io/atomy-yulia-morozova/` — автодеплой из ветки `main` через `.github/workflows/deploy-pages.yml` (`base: './'`).
+3. **Telegram Mini App + Бот (`tgcloud` / временный webhook `api/telegram.js`):**
+   - В `@BotFather` укажите **`https://atomy-yulia-spb.website.yandexcloud.net`** как Web App / Mini App URL.
+   - Временный обработчик webhook `api/telegram.js` работает на Vercel (общается только с серверами Telegram, клиенту VPN не нужен) и открывает Mini App на Яндексе.
    - Когда Telegram одобрит **Serverless beta**, выполните:
      ```bash
      npx tgcloud login
      npx tgcloud migrate
      npx tgcloud push
      ```
-   - Задайте в KV ключи `config:owner_bind_secret`, `config:mini_app_url` (`https://r0lvla.github.io/atomy-yulia-morozova/`) и `config:channel_id` (для автоподтяжки постов).
+   - Задайте в KV ключи `config:owner_bind_secret`, `config:mini_app_url` (`https://atomy-yulia-spb.website.yandexcloud.net`) и `config:channel_id` (для автоподтяжки постов).
    - **Мульти-админ (ты + Юлия):** отправьте боту `/bind_admin <секрет>` с обоих аккаунтов (или из общей рабочей группы) — заявки с кнопками «В работу / Готово» и команда `/stats` будут доступны обоим!

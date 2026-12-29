@@ -1,7 +1,7 @@
 const EASYREG_URL = 'https://m.atomy.ru/gate/join/easyreg/v2/41847547';
 const SPONSOR_ID = '41847547';
 const WEBHOOK_BASE_URL = 'https://atomy-yulia-morozova.vercel.app';
-const DEFAULT_APP_URL = 'https://r0lvla.github.io/atomy-yulia-morozova/';
+const DEFAULT_APP_URL = 'https://atomy-yulia-spb.website.yandexcloud.net';
 const YULIA_TG_URL = 'https://t.me/j00n78';
 
 async function tgCall(token, method, payload = null) {

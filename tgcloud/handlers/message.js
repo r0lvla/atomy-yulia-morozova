@@ -74,7 +74,7 @@ export default async function handleMessage(update) {
     return;
   }
 
-  const appUrl = (await kv.get('config:mini_app_url')) || 'https://r0lvla.github.io/atomy-yulia-morozova/';
+  const appUrl = (await kv.get('config:mini_app_url')) || 'https://atomy-yulia-spb.website.yandexcloud.net';
   const keyboard = [
     ...(appUrl ? [[{ text: 'Открыть каталог Atomy', web_app: { url: appUrl } }]] : []),
     [{ text: 'Бесплатная регистрация', url: EASYREG_URL }],
