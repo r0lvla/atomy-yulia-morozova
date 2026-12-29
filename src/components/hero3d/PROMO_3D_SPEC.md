@@ -20,5 +20,5 @@
 1. Вынести модуль 3D-сцены в `src/components/hero3d/models/<modelId>.js` (реестр моделей по `modelId`) и подключить в `Hero3D.jsx` чтение `siteConfig.heroPromo`.
 2. Если нужен отдельный экран условий (`ctaTarget: '#promo'`), добавить компактное модальное окно `PromoModal.jsx` с `fullDescription`, сроком (`endsAt`), кнопкой в корзину (`sku`) и целью Яндекс.Метрики `click_promo`.
 3. В `src/config/siteConfig.js` заполнить `heroPromo` и выставить `enabled: true`.
-4. Проверить в браузере (ПК + `360×800`), прогнать `npm run build` и запушить в `main` (Vercel + GitHub Pages обновятся автоматически).
+4. Проверить в браузере (ПК + `360×800`), прогнать `npm run build` и запушить в `main` (GitHub Pages обновится автоматически через GitHub Actions).
 5. Записать акцию в `Agent_DB` (`Atomy Yulia Morozova (Web & TG Hub).md` + `wiki/log.md`).

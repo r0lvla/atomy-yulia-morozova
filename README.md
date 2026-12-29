@@ -33,15 +33,15 @@ npm run build    # продакшн-сборка в dist/
 ```
 
 ## Гибридный деплой ($0/мес)
-1. **Внешний сайт (SEO + стабильность в РФ):** залейте `dist/` на **Cloudflare Pages** или **Vercel** (свой домен + HTTPS).
-2. **Telegram Mini App + Бот (`tgcloud`):**
-   - Создайте бота в `@BotFather`, включите **Serverless**.
-   - Укажите URL вашего сайта (из Cloudflare/Vercel) как Web App URL в `@BotFather` **или** пушьте сам `dist/` прямо на `app<id>.tgcloud.ai`.
-   - Выполните:
+1. **Основной сайт (GitHub Pages, без VPN в РФ):** `https://r0lvla.github.io/atomy-yulia-morozova/` — автодеплой из ветки `main` через `.github/workflows/deploy-pages.yml` (`base: './'`).
+2. **Telegram Mini App + Бот (`tgcloud` / временный webhook `api/telegram.js`):**
+   - В `@BotFather` укажите **GitHub Pages URL** (`https://r0lvla.github.io/atomy-yulia-morozova/`) как Web App / Mini App URL.
+   - Временный обработчик webhook `api/telegram.js` может работать на Vercel (общается только с серверами Telegram, клиенту VPN не нужен) и открывает Mini App на GitHub Pages.
+   - Когда Telegram одобрит **Serverless beta**, выполните:
      ```bash
      npx tgcloud login
      npx tgcloud migrate
      npx tgcloud push
      ```
-   - Задайте в KV ключи `config:owner_bind_secret`, `config:mini_app_url` (и `config:channel_id` для автоподтяжки постов).
+   - Задайте в KV ключи `config:owner_bind_secret`, `config:mini_app_url` (`https://r0lvla.github.io/atomy-yulia-morozova/`) и `config:channel_id` (для автоподтяжки постов).
    - **Мульти-админ (ты + Юлия):** отправьте боту `/bind_admin <секрет>` с обоих аккаунтов (или из общей рабочей группы) — заявки с кнопками «В работу / Готово» и команда `/stats` будут доступны обоим!

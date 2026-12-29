@@ -1,6 +1,7 @@
 const EASYREG_URL = 'https://m.atomy.ru/gate/join/easyreg/v2/41847547';
 const SPONSOR_ID = '41847547';
-const DEFAULT_APP_URL = 'https://atomy-yulia-morozova.vercel.app';
+const WEBHOOK_BASE_URL = 'https://atomy-yulia-morozova.vercel.app';
+const DEFAULT_APP_URL = 'https://r0lvla.github.io/atomy-yulia-morozova/';
 const YULIA_TG_URL = 'https://t.me/j00n78';
 
 async function tgCall(token, method, payload = null) {
@@ -28,13 +29,15 @@ export default async function handler(req, res) {
         tgCall(token, 'getMe'),
         tgCall(token, 'getWebhookInfo'),
       ]);
-      const expectedUrl = `${DEFAULT_APP_URL}/api/telegram`;
+      const expectedUrl = `${WEBHOOK_BASE_URL}/api/telegram`;
+      const miniAppUrl = (process.env.MINI_APP_URL || DEFAULT_APP_URL).trim();
       return res.status(200).json({
         ok: true,
         configured: true,
         tokenValid: Boolean(me?.ok),
         tokenError: me?.ok ? null : me?.description || 'Invalid token',
         botUsername: me?.result?.username ? `@${me.result.username}` : null,
+        miniAppUrl,
         webhookSet: Boolean(wh?.result?.url),
         webhookMatchesExpected: wh?.result?.url === expectedUrl,
         pendingUpdates: wh?.result?.pending_update_count ?? null,
