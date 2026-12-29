@@ -317,7 +317,7 @@ export function ConsultantSection() {
         <div className="card consultant-card reveal" style={{ padding: 32, boxShadow: 'var(--shadow-sm)' }}>
           <div className="consultant-avatar">
             {owner.photoUrl ? (
-              <img src={owner.photoUrl} alt={owner.name} loading="lazy" decoding="async" />
+              <img src={owner.photoUrl} alt={owner.name} />
             ) : (
               <>
                 <span>{initials}</span>
