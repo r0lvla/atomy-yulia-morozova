@@ -20,11 +20,37 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
-    <!-- Telegram Mini App SDK (safe no-op outside Telegram) -->
-    <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      />
+    </noscript>
+    <!-- Load Telegram Mini App SDK only inside Telegram (avoids stalling mobile browsers in RU) -->
+    <script>
+      (function () {
+        var h = location.hash || '';
+        var s = location.search || '';
+        var isTg =
+          /tgWebApp(Data|Platform|Version|StartParam)/.test(h + s) ||
+          Boolean(window.TelegramWebviewProxy || window.TelegramWebviewProxyProto) ||
+          /(^|\.)(t\.me|telegram\.org)$/i.test((document.referrer || '').replace(/^https?:\/\/([^/]+).*$/, '$1')) ||
+          /Telegram/i.test(navigator.userAgent || '');
+        if (!isTg) return;
+        var el = document.createElement('script');
+        el.src = 'https://telegram.org/js/telegram-web-app.js';
+        el.async = true;
+        el.onload = function () {
+          if (typeof window.__initAtomyTelegram === 'function') window.__initAtomyTelegram();
+        };
+        document.head.appendChild(el);
+      })();
+    </script>
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
       (function(m,e,t,r,i,k,a){

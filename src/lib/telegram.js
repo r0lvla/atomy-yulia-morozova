@@ -14,18 +14,25 @@ export function isInsideTelegram() {
 }
 
 export function initTelegramApp() {
+  if (typeof window !== 'undefined') {
+    window.__initAtomyTelegram = () => {
+      const sdk = getTelegramWebApp();
+      if (!sdk || !isInsideTelegram()) return null;
+      try {
+        sdk.ready();
+        sdk.expand();
+        sdk.setHeaderColor?.('#00B5EF');
+        sdk.setBackgroundColor?.('#FFFFFF');
+      } catch {
+        // Ignore client version mismatches
+      }
+      return sdk;
+    };
+  }
   const tg = getTelegramWebApp();
   if (!tg || !isInsideTelegram()) return null;
 
-  try {
-    tg.ready();
-    tg.expand();
-    tg.setHeaderColor?.('#00B5EF');
-    tg.setBackgroundColor?.('#FFFFFF');
-  } catch {
-    // Ignore client version mismatches
-  }
-  return tg;
+  return window.__initAtomyTelegram();
 }
 
 export function hapticLight() {

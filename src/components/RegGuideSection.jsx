@@ -108,7 +108,12 @@ export default function RegGuideSection({ onNotify }) {
           </div>
 
           <div className="qr-card">
-            <img src={owner.qrImage} alt={`QR-код бесплатной регистрации Atomy ID ${owner.sponsorId}`} />
+            <img
+              src={owner.qrImage}
+              alt={`QR-код бесплатной регистрации Atomy ID ${owner.sponsorId}`}
+              loading="lazy"
+              decoding="async"
+            />
             <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--atomy-navy)' }}>
               Официальный QR-код регистрации
             </div>
