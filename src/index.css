@@ -2053,3 +2053,370 @@ button {
     right: calc(50% - 20px);
   }
 }
+
+/* =====================================================================
+   New Year 2027 Festive Header, Hero3D Showcase & Promo Modal
+   ===================================================================== */
+.header--newyear {
+  background: linear-gradient(95deg, #071932 0%, #0d2b52 46%, #142747 78%, #1d1e3b 100%);
+  border-bottom: 1px solid rgba(242, 203, 100, 0.48);
+  box-shadow: 0 6px 26px rgba(6, 18, 38, 0.34);
+  overflow: hidden;
+}
+
+.header--newyear.header--scrolled {
+  background: linear-gradient(95deg, rgba(7, 25, 50, 0.96) 0%, rgba(13, 43, 82, 0.96) 50%, rgba(20, 39, 71, 0.96) 100%);
+  box-shadow: 0 8px 30px rgba(6, 18, 38, 0.44);
+}
+
+.header__snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.65;
+  background-image:
+    radial-gradient(2px 2px at 8% 20%, rgba(255, 250, 224, 0.95) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 22% 72%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 38% 34%, rgba(246, 214, 126, 0.9) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 54% 80%, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
+    radial-gradient(2px 2px at 67% 22%, rgba(255, 248, 214, 0.9) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 81% 62%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(2.4px 2.4px at 93% 28%, rgba(242, 203, 100, 0.9) 50%, transparent 100%);
+  background-size: 360px 68px;
+  animation: headerSnowDrift 9s linear infinite;
+}
+
+@keyframes headerSnowDrift {
+  from {
+    background-position: 0 -20px;
+  }
+  to {
+    background-position: 90px 48px;
+  }
+}
+
+.header--newyear .header__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.brand__logo-img--ny {
+  height: 44px;
+  width: auto;
+  filter: drop-shadow(0 0 8px rgba(255, 242, 180, 0.25));
+}
+
+.header--newyear .brand__meta {
+  border-left-color: rgba(242, 203, 100, 0.38);
+}
+
+.header--newyear .brand__role {
+  color: rgba(245, 218, 146, 0.9);
+}
+
+.header--newyear .brand__name {
+  color: #ffffff;
+}
+
+.header--newyear .nav__link {
+  color: rgba(235, 244, 255, 0.9);
+}
+
+.header--newyear .nav__link:hover {
+  color: #ffe399;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.header--newyear .icon-btn {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(242, 203, 100, 0.32);
+  color: #fff6db;
+}
+
+.header--newyear .icon-btn:hover {
+  border-color: #f2cb64;
+  background: rgba(242, 203, 100, 0.16);
+  color: #ffffff;
+}
+
+.header--newyear .badge-count {
+  border-color: #0d2b52;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header__snow {
+    animation: none;
+  }
+}
+
+/* New Year 3D Hero showcase card */
+.hero-visual--newyear {
+  background:
+    radial-gradient(360px 260px at 36% 28%, rgba(255, 208, 102, 0.34), transparent 70%),
+    radial-gradient(300px 240px at 78% 65%, rgba(0, 181, 239, 0.24), transparent 72%),
+    linear-gradient(170deg, #07162e 0%, #0d2548 52%, #132c4d 84%, #1a2340 100%);
+  border: 1px solid rgba(242, 203, 100, 0.45);
+  box-shadow: 0 24px 60px rgba(7, 22, 46, 0.26), inset 0 1px 0 rgba(255, 232, 168, 0.3);
+}
+
+.hero-visual__canvas--newyear {
+  height: 410px;
+}
+
+.hero-visual__badge--newyear {
+  background: rgba(7, 22, 46, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(242, 203, 100, 0.45);
+  color: #ffefc2;
+}
+
+.hero-visual__caption--newyear {
+  background: linear-gradient(180deg, rgba(9, 25, 48, 0.92), rgba(7, 20, 40, 0.98));
+  border-top: 1px solid rgba(242, 203, 100, 0.32);
+}
+
+.hero-visual__caption--newyear strong {
+  color: #ffffff;
+}
+
+.hero-visual__caption--newyear span {
+  color: rgba(214, 228, 245, 0.85);
+}
+
+.btn--gold-holo {
+  background: linear-gradient(115deg, #d7a63e 0%, #f7e191 32%, #d4f0dc 56%, #f4c6d4 78%, #dca93f 100%);
+  background-size: 200% 100%;
+  color: #0b1d36;
+  border: 0;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 8px 22px rgba(242, 203, 100, 0.32);
+  transition: background-position 0.45s ease, transform 0.16s ease;
+}
+
+.btn--gold-holo:hover {
+  background-position: 100% 0;
+  color: #071426;
+}
+
+@media (max-width: 680px) {
+  .hero-visual__canvas--newyear {
+    height: 365px;
+  }
+  .hero-visual__caption--newyear .btn--gold-holo {
+    padding: 0 12px;
+    font-size: 12.5px;
+  }
+  .brand__logo-img--ny {
+    height: 38px;
+  }
+}
+
+/* PromoModal */
+.promo-modal {
+  width: min(100%, 780px);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 28px 80px rgba(7, 22, 46, 0.36);
+  background: #ffffff;
+}
+
+.promo-modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.promo-modal__head h3 {
+  margin: 4px 0 0;
+  font-size: clamp(20px, 3vw, 26px);
+  color: var(--atomy-navy);
+}
+
+.promo-modal__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #9e6f12;
+  background: #fff6dc;
+  border: 1px solid #f0d37b;
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+}
+
+.promo-modal__desc {
+  margin: 12px 0 18px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--atomy-text-secondary);
+}
+
+.promo-modal__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.promo-item {
+  border: 1px solid var(--atomy-border);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  background: var(--atomy-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.promo-item:hover {
+  border-color: var(--atomy-blue);
+  box-shadow: var(--shadow-sm);
+}
+
+.promo-item__media {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  background: #fff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.promo-item__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.promo-item__sku {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--atomy-text-muted);
+}
+
+.promo-item__name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--atomy-navy);
+  line-height: 1.3;
+  flex: 1;
+}
+
+.promo-item__prices {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.promo-item__guest {
+  font-size: 12px;
+  color: var(--atomy-text-muted);
+  text-decoration: line-through;
+}
+
+.promo-item__prices strong {
+  font-size: 16px;
+  color: var(--atomy-price-red);
+}
+
+.promo-item__pv {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--atomy-blue-dark);
+  margin-bottom: 4px;
+}
+
+.promo-modal__summary {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, #0b223e 0%, #123761 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.promo-modal__sum-label {
+  display: block;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.promo-modal__sum-val {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.promo-modal__sum-val strong {
+  font-size: 22px;
+  color: #ffe28c;
+}
+
+.promo-modal__save {
+  font-size: 12px;
+  font-weight: 700;
+  color: #82f0be;
+}
+
+.promo-modal__pv-total {
+  font-size: 12px;
+  color: #9be2ff;
+  font-weight: 600;
+}
+
+.promo-modal__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.promo-modal__actions .btn--ghost {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.promo-modal__actions .btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+@media (max-width: 680px) {
+  .promo-modal {
+    padding: 16px;
+  }
+  .promo-modal__grid {
+    grid-template-columns: 1fr;
+  }
+  .promo-item {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    column-gap: 12px;
+    row-gap: 4px;
+    align-items: center;
+  }
+  .promo-item__media {
+    grid-row: 1 / 6;
+    width: 76px;
+    height: 76px;
+  }
+  .promo-item .btn {
+    grid-column: 1 / 3;
+    margin-top: 6px;
+  }
+}

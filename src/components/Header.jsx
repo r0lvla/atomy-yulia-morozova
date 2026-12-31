@@ -27,18 +27,20 @@ export default function Header({ cartCount, onOpenCart, onOpenQuiz }) {
   }, []);
 
   const tgUrl = getTelegramContactUrl('Здравствуйте, Юлия! Подскажите по продукции Atomy.');
+  const isNewYear = Boolean(siteConfig.heroPromo?.enabled && siteConfig.heroPromo?.theme === 'newyear');
 
   return (
     <>
-      <header className={`header ${scrolled ? 'header--scrolled' : ''}`}>
+      <header className={`header ${scrolled ? 'header--scrolled' : ''} ${isNewYear ? 'header--newyear' : ''}`}>
+        {isNewYear && <div className="header__snow" aria-hidden="true" />}
         <div className="container header__inner">
           <a href="#top" className="brand" aria-label="На главную">
             <img
-              src="./assets/atomy-logo-blue.svg"
+              src={isNewYear ? './assets/atomy-logo-newyear.svg' : './assets/atomy-logo-blue.svg'}
               alt="Atomy"
-              className="brand__logo-img"
-              width="76"
-              height="39"
+              className={`brand__logo-img ${isNewYear ? 'brand__logo-img--ny' : ''}`}
+              width={isNewYear ? '88' : '76'}
+              height={isNewYear ? '43' : '39'}
             />
             <span className="brand__meta">
               <span className="brand__role">{siteConfig.owner.rank}</span>

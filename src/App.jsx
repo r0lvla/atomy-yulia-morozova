@@ -8,6 +8,7 @@ import CartDrawer from './components/CartDrawer';
 import BundlesSection from './components/BundlesSection';
 import HemoHimSection from './components/HemoHimSection';
 import QuizModal from './components/QuizModal';
+import PromoModal from './components/PromoModal';
 import RegGuideSection from './components/RegGuideSection';
 import ChannelFeedSection from './components/ChannelFeedSection';
 import BusinessSection from './components/BusinessSection';
@@ -36,6 +37,7 @@ export default function App() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
+  const [promoOpen, setPromoOpen] = useState(false);
   const [toast, setToast] = useState('');
 
   const [cart, setCart] = useState(() => {
@@ -209,7 +211,13 @@ export default function App() {
               </div>
             </div>
 
-            <Hero3D onJumpToCatalog={jumpToCatalog} />
+            <Hero3D
+              onJumpToCatalog={jumpToCatalog}
+              onOpenPromo={() => {
+                trackGoal('click_promo', { id: siteConfig.heroPromo?.id || 'promo' });
+                setPromoOpen(true);
+              }}
+            />
           </div>
         </section>
 
@@ -285,6 +293,23 @@ export default function App() {
         onClose={() => setQuizOpen(false)}
         onAddMany={addManyToCart}
       />
+
+      {promoOpen && siteConfig.heroPromo?.enabled && (
+        <PromoModal
+          promo={siteConfig.heroPromo}
+          products={products}
+          onClose={() => setPromoOpen(false)}
+          onAddMany={addManyToCart}
+          onAddOne={(p) => {
+            addToCart(p);
+            notify(`${p.name} добавлен в корзину`);
+          }}
+          onOpenProduct={(p) => {
+            trackGoal('open_product', { sku: p.sku });
+            setSelectedProduct(p);
+          }}
+        />
+      )}
 
       {toast && <div className="toast">{toast}</div>}
     </div>

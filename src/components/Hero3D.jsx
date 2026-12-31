@@ -5,14 +5,17 @@ import { siteConfig } from '../config/siteConfig';
 const AMPOULE_IMG_URL = 'https://image.atomy.ru/480_480/RU/goods/R00227/org/634/250523000041634.png';
 
 /**
- * Exact 3D reconstruction of Atomy Absolute CellActive Ampoule (R00227, 40 mL)
- * matched to official photo: tapered cobalt-blue glass bottle + 22-rib white conical cap
- * + domed rose-champagne push-button + white champagne-gold companion box + ice-blue plinth.
- * Uses real official photo fallback when WebGL is disabled or prefers-reduced-motion is set.
+ * Hero3D showcase supporting both the default R00227 ampoule and active `heroPromo`
+ * 3D scenes (e.g. `modelId: 'newyear2027'`). Uses real official product photos as 2D
+ * fallback when WebGL is disabled or `prefers-reduced-motion` is set.
  */
-export default function Hero3D({ onJumpToCatalog }) {
+export default function Hero3D({ onJumpToCatalog, onOpenPromo }) {
   const canvasRef = useRef(null);
   const [fallback, setFallback] = useState(false);
+
+  const promo = siteConfig.heroPromo;
+  const isPromoActive = Boolean(promo?.enabled);
+  const isNewYear = Boolean(isPromoActive && promo.modelId === 'newyear2027');
 
   useEffect(() => {
     if (!siteConfig.features.enableHero3D) {
@@ -43,11 +46,35 @@ export default function Hero3D({ onJumpToCatalog }) {
         });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.06;
+        renderer.toneMappingExposure = isNewYear ? 1.12 : 1.06;
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
+        // --- Branch 1: Festive New Year 2027 Promo Scene ---
+        if (isNewYear) {
+          const { buildNewYear2027Scene } = await import('./hero3d/models/newYear2027.js');
+          if (disposed) {
+            renderer.dispose();
+            return;
+          }
+          const built = buildNewYear2027Scene(THREE, renderer, canvas);
+          const animateNY = () => {
+            if (disposed) return;
+            built.update();
+            renderer.render(built.scene, built.camera);
+            rafId = requestAnimationFrame(animateNY);
+          };
+          animateNY();
+          cleanup = () => {
+            cancelAnimationFrame(rafId);
+            built.dispose();
+            renderer.dispose();
+          };
+          return;
+        }
+
+        // --- Branch 2: Default R00227 Absolute CellActive Ampoule Scene ---
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(29, 1, 0.1, 45);
         camera.position.set(0.25, 1.95, 9.6);
@@ -63,7 +90,6 @@ export default function Hero3D({ onJumpToCatalog }) {
         };
         resize();
 
-        // Studio lighting matching official R00227 icy-blue studio photo
         scene.add(new THREE.AmbientLight(0xeef7ff, 1.05));
         const hemi = new THREE.HemisphereLight(0xf6fbff, 0xa8d0e8, 0.95);
         scene.add(hemi);
@@ -88,7 +114,6 @@ export default function Hero3D({ onJumpToCatalog }) {
         const stage = new THREE.Group();
         scene.add(stage);
 
-        // --- Pale ice-blue minimalist podium plinth (matches official R00227 shoot) ---
         const plinth = new THREE.Mesh(
           new THREE.BoxGeometry(3.85, 0.28, 2.35),
           new THREE.MeshStandardMaterial({ color: 0xd0e3f0, roughness: 0.62, metalness: 0.02 })
@@ -97,17 +122,15 @@ export default function Hero3D({ onJumpToCatalog }) {
         plinth.receiveShadow = true;
         stage.add(plinth);
 
-        // Raised left cube plinth under the main bottle
         const subPlinth = new THREE.Mesh(
           new THREE.BoxGeometry(1.42, 0.28, 1.38),
           new THREE.MeshStandardMaterial({ color: 0xc2d9ea, roughness: 0.58, metalness: 0.02 })
         );
-        subPlinth.position.set(-0.72, -1.30, 0.22);
+        subPlinth.position.set(-0.72, -1.3, 0.22);
         subPlinth.receiveShadow = true;
         subPlinth.castShadow = true;
         stage.add(subPlinth);
 
-        // --- Helper: Textures matching exact R00227 typography ---
         const texturesToDispose = [];
         const makeTex = (w, h, draw) => {
           const c = document.createElement('canvas');
@@ -122,11 +145,9 @@ export default function Hero3D({ onJumpToCatalog }) {
           return tex;
         };
 
-        // Transparent front print directly on the blue glass (NO rectangular tint box!)
         const bottlePrintTex = makeTex(768, 1024, (ctx, w, h) => {
           ctx.clearRect(0, 0, w, h);
           const cx = w / 2;
-
           ctx.strokeStyle = 'rgba(220, 244, 255, 0.88)';
           ctx.lineWidth = 3.5;
           ctx.beginPath();
@@ -166,7 +187,6 @@ export default function Hero3D({ onJumpToCatalog }) {
           ctx.fillText('1.4 FL. OZ.  40 mL', cx, 968);
         });
 
-        // White companion box front face (rich champagne-gold foil frame)
         const boxFrontTex = makeTex(768, 1536, (ctx, w, h) => {
           ctx.fillStyle = '#fbfcfd';
           ctx.fillRect(0, 0, w, h);
@@ -189,7 +209,6 @@ export default function Hero3D({ onJumpToCatalog }) {
           ctx.font = '500 68px Inter, Arial, sans-serif';
           ctx.fillText('ABSOLUTE', cx, 416);
 
-          // Iconic thin champagne-gold rectangular frame
           ctx.strokeStyle = '#b49058';
           ctx.lineWidth = 10;
           ctx.strokeRect(122, 698, w - 244, 572);
@@ -212,7 +231,6 @@ export default function Hero3D({ onJumpToCatalog }) {
           ctx.fillText('1.4 FL. OZ.  40 mL', cx, 1418);
         });
 
-        // White box side face with subtle authentic Ingredients micro-print
         const boxSideTex = makeTex(512, 1536, (ctx, w, h) => {
           ctx.fillStyle = '#ebedf0';
           ctx.fillRect(0, 0, w, h);
@@ -244,7 +262,6 @@ export default function Hero3D({ onJumpToCatalog }) {
           }
         });
 
-        // Top box flap texture
         const boxTopTex = makeTex(512, 512, (ctx, w, h) => {
           ctx.fillStyle = '#f8f9fb';
           ctx.fillRect(0, 0, w, h);
@@ -256,12 +273,10 @@ export default function Hero3D({ onJumpToCatalog }) {
           ctx.fillText('AMPOULE', w / 2, h / 2 + 38);
         });
 
-        // --- Exact Bottle Assembly (placed on left subPlinth) ---
         const bottle = new THREE.Group();
         bottle.position.set(-0.72, -1.16, 0.22);
         stage.add(bottle);
 
-        // 1. Thick solid deep-sapphire bottom heel (y: 0 -> 0.22)
         const heelPts = [
           new THREE.Vector2(0.0, 0.0),
           new THREE.Vector2(0.49, 0.0),
@@ -286,7 +301,6 @@ export default function Hero3D({ onJumpToCatalog }) {
         heel.castShadow = true;
         bottle.add(heel);
 
-        // Subtle cyan caustic rim ring right above the dark sapphire heel
         const causticRing = new THREE.Mesh(
           new THREE.TorusGeometry(0.495, 0.032, 16, 64),
           new THREE.MeshBasicMaterial({ color: 0x00c8ff, transparent: true, opacity: 0.55 })
@@ -295,7 +309,6 @@ export default function Hero3D({ onJumpToCatalog }) {
         causticRing.position.y = 0.21;
         bottle.add(causticRing);
 
-        // 2. Inner glowing cobalt-azure essence core + frosted vertical pipette tube
         const essence = new THREE.Mesh(
           new THREE.CylinderGeometry(0.39, 0.485, 1.62, 56),
           new THREE.MeshStandardMaterial({
@@ -321,7 +334,6 @@ export default function Hero3D({ onJumpToCatalog }) {
         pipette.position.set(0.16, 1.12, 0.25);
         bottle.add(pipette);
 
-        // 3. Outer sleek conical-tapered clear blue glass shell (y: 0.18 -> 1.94)
         const glassPts = [
           new THREE.Vector2(0.555, 0.18),
           new THREE.Vector2(0.54, 0.58),
@@ -346,7 +358,6 @@ export default function Hero3D({ onJumpToCatalog }) {
         outerGlass.castShadow = true;
         bottle.add(outerGlass);
 
-        // 4. Direct-on-glass silkscreen typography comfortably OUTSIDE glass surface (no z-fighting/occlusion)
         const printCone = new THREE.Mesh(
           new THREE.CylinderGeometry(0.468, 0.566, 1.56, 64, 1, true, -Math.PI * 0.36, Math.PI * 0.72),
           new THREE.MeshBasicMaterial({
@@ -357,11 +368,9 @@ export default function Hero3D({ onJumpToCatalog }) {
           })
         );
         printCone.position.y = 1.0;
-        printCone.rotation.y = 0;
         printCone.renderOrder = 3;
         bottle.add(printCone);
 
-        // 5. Iconic white matte-pearl cap with 22 real 3D horizontal grooves/ribs (y: 1.93 -> 2.98)
         const capPts = [];
         const yBot = 1.93;
         const yTop = 2.98;
@@ -373,29 +382,22 @@ export default function Hero3D({ onJumpToCatalog }) {
           const t = i / steps;
           const y = yBot + (yTop - yBot) * t;
           const baseR = rBot + (rTop - rBot) * t;
-          // Smooth horizontal flutes (skip bottom collar and very top lip)
           const grooveMask = t > 0.04 && t < 0.94 ? 1 : 0;
           const ribOffset = grooveMask * Math.sin(t * ribCount * Math.PI * 2) * 0.0085;
           capPts.push(new THREE.Vector2(baseR + ribOffset, y));
         }
-        // Top rim lip turning inward to button moat
         capPts.push(new THREE.Vector2(0.344, 3.0));
         capPts.push(new THREE.Vector2(0.285, 3.0));
         capPts.push(new THREE.Vector2(0.28, 2.97));
 
         const whiteCap = new THREE.Mesh(
           new THREE.LatheGeometry(capPts, 72),
-          new THREE.MeshStandardMaterial({
-            color: 0xf4f5f7,
-            roughness: 0.42,
-            metalness: 0.04,
-          })
+          new THREE.MeshStandardMaterial({ color: 0xf4f5f7, roughness: 0.42, metalness: 0.04 })
         );
         whiteCap.castShadow = true;
         whiteCap.receiveShadow = true;
         bottle.add(whiteCap);
 
-        // 6. Silver-champagne collar bezel + domed rose-champagne metallic push-button
         const bezel = new THREE.Mesh(
           new THREE.CylinderGeometry(0.282, 0.285, 0.036, 48),
           new THREE.MeshStandardMaterial({ color: 0xbcb9b4, roughness: 0.26, metalness: 0.85 })
@@ -412,23 +414,18 @@ export default function Hero3D({ onJumpToCatalog }) {
         }
         const pushBtn = new THREE.Mesh(
           new THREE.LatheGeometry(domePts.reverse(), 48),
-          new THREE.MeshStandardMaterial({
-            color: 0xe9c9b4,
-            roughness: 0.24,
-            metalness: 0.68,
-          })
+          new THREE.MeshStandardMaterial({ color: 0xe9c9b4, roughness: 0.24, metalness: 0.68 })
         );
         bottle.add(pushBtn);
 
-        // --- Companion White & Gold Box (placed right beside/slightly behind bottle) ---
         const plainWhite = new THREE.MeshStandardMaterial({ color: 0xf0f2f5, roughness: 0.55, metalness: 0.02 });
         const boxMats = [
-          new THREE.MeshStandardMaterial({ map: boxSideTex, roughness: 0.58, metalness: 0.02 }), // +X ingredients side
-          plainWhite, // -X
-          new THREE.MeshStandardMaterial({ map: boxTopTex, roughness: 0.52, metalness: 0.02 }), // +Y top
-          plainWhite, // -Y bottom
-          new THREE.MeshStandardMaterial({ map: boxFrontTex, roughness: 0.5, metalness: 0.04 }), // +Z front
-          plainWhite, // -Z back
+          new THREE.MeshStandardMaterial({ map: boxSideTex, roughness: 0.58, metalness: 0.02 }),
+          plainWhite,
+          new THREE.MeshStandardMaterial({ map: boxTopTex, roughness: 0.52, metalness: 0.02 }),
+          plainWhite,
+          new THREE.MeshStandardMaterial({ map: boxFrontTex, roughness: 0.5, metalness: 0.04 }),
+          plainWhite,
         ];
         const box = new THREE.Mesh(new THREE.BoxGeometry(1.18, 2.52, 0.96), boxMats);
         box.position.set(0.68, -0.18, -0.18);
@@ -437,7 +434,6 @@ export default function Hero3D({ onJumpToCatalog }) {
         box.receiveShadow = true;
         stage.add(box);
 
-        // Slight studio turn at rest to match official 3/4 photography
         let dragging = false;
         let lastX = 0;
         let targetRotY = 0.14;
@@ -456,9 +452,7 @@ export default function Hero3D({ onJumpToCatalog }) {
           dragging = false;
         };
         const onScroll = () => {
-          if (!dragging) {
-            targetRotY = 0.14 + Math.min(window.scrollY * 0.0014, 0.85);
-          }
+          if (!dragging) targetRotY = 0.14 + Math.min(window.scrollY * 0.0014, 0.85);
         };
 
         canvas.addEventListener('pointerdown', onDown);
@@ -498,20 +492,36 @@ export default function Hero3D({ onJumpToCatalog }) {
       disposed = true;
       cleanup?.();
     };
-  }, []);
+  }, [isNewYear]);
+
+  const handleCta = () => {
+    if (isPromoActive && promo.ctaTarget === '#promo' && onOpenPromo) {
+      onOpenPromo();
+      return;
+    }
+    onJumpToCatalog?.();
+  };
 
   return (
-    <div className="hero-visual">
-      <div className="hero-visual__badge">
-        {fallback ? <Sparkles size={13} color="#00b5ef" /> : <Rotate3d size={13} color="#00b5ef" />}
-        {fallback ? 'Оригинал R00227' : 'Интерактивное 3D · R00227 · покрутите'}
+    <div className={`hero-visual ${isNewYear ? 'hero-visual--newyear' : ''}`}>
+      <div className={`hero-visual__badge ${isNewYear ? 'hero-visual__badge--newyear' : ''}`}>
+        {fallback ? (
+          <Sparkles size={13} color={isNewYear ? '#f5cf6e' : '#00b5ef'} />
+        ) : (
+          <Rotate3d size={13} color={isNewYear ? '#f5cf6e' : '#00b5ef'} />
+        )}
+        {isNewYear
+          ? `${promo.badge} · покрутите 3D`
+          : fallback
+            ? 'Оригинал R00227'
+            : 'Интерактивное 3D · R00227 · покрутите'}
       </div>
 
       {fallback ? (
         <div className="hero-fallback" style={{ padding: 0, width: '100%', height: '100%' }}>
           <img
-            src={AMPOULE_IMG_URL}
-            alt="Атоми Абсолют СеллАктив Ампула (R00227)"
+            src={isNewYear ? './assets/promo/hemohim-front.jpg' : AMPOULE_IMG_URL}
+            alt={isNewYear ? promo.title : 'Атоми Абсолют СеллАктив Ампула (R00227)'}
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             referrerPolicy="no-referrer"
           />
@@ -519,18 +529,26 @@ export default function Hero3D({ onJumpToCatalog }) {
       ) : (
         <canvas
           ref={canvasRef}
-          className="hero-visual__canvas"
-          aria-label="Интерактивная 3D-модель Атоми Абсолют СеллАктив Ампула R00227"
+          className={`hero-visual__canvas ${isNewYear ? 'hero-visual__canvas--newyear' : ''}`}
+          aria-label={
+            isNewYear
+              ? 'Интерактивная новогодняя 3D-витрина Atomy 2027: ёлка, Щелкунчик, ХемоХИМ, Ампула Absolute, Аляска Е-Омега 3'
+              : 'Интерактивная 3D-модель Атоми Абсолют СеллАктив Ампула R00227'
+          }
         />
       )}
 
-      <div className="hero-visual__caption">
+      <div className={`hero-visual__caption ${isNewYear ? 'hero-visual__caption--newyear' : ''}`}>
         <div>
-          <strong>Atomy Absolute CellActive Ampoule · R00227</strong>
-          <span>Официальный каталог с двумя ценами и баллами PV</span>
+          <strong>{isNewYear ? promo.title : 'Atomy Absolute CellActive Ampoule · R00227'}</strong>
+          <span>{isNewYear ? promo.subtitle : 'Официальный каталог с двумя ценами и баллами PV'}</span>
         </div>
-        <button type="button" className="btn btn--outline-blue btn--sm" onClick={onJumpToCatalog}>
-          В каталог <ArrowRight size={14} />
+        <button
+          type="button"
+          className={`btn btn--sm ${isNewYear ? 'btn--gold-holo' : 'btn--outline-blue'}`}
+          onClick={handleCta}
+        >
+          {isNewYear ? promo.ctaLabel : 'В каталог'} <ArrowRight size={14} />
         </button>
       </div>
     </div>
