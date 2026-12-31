@@ -152,7 +152,7 @@ export default function Header({ cartCount, onOpenCart, onOpenQuiz }) {
                   openExternal(siteConfig.owner.easyRegUrl);
                 }}
               >
-                Регистрация · ID {siteConfig.owner.sponsorId}
+                Регистрация · 0 ₽
               </button>
               {tgUrl && (
                 <button

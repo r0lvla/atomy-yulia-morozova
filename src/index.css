@@ -489,10 +489,10 @@ button {
 
 .hero__title {
   margin: 0;
-  font-size: clamp(32px, 4.4vw, 54px);
-  line-height: 1.07;
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.12;
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   color: var(--atomy-navy);
 }
 

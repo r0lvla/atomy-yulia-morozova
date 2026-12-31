@@ -161,7 +161,7 @@ export default function ProductModal({ product, onClose, onAddToCart, onNotify }
               )}
               {product.memberPrice > 0 && (
                 <div className="price-row price-row--member" style={{ marginBottom: 4 }}>
-                  <span>С ID {siteConfig.owner.sponsorId}</span>
+                  <span>Цена с регистрацией</span>
                   <strong>{formatRub(product.memberPrice)}</strong>
                 </div>
               )}
@@ -231,8 +231,8 @@ export default function ProductModal({ product, onClose, onAddToCart, onNotify }
                 <Info size={16} color="#00b5ef" style={{ flexShrink: 0, marginTop: 2 }} />
                 <p style={{ margin: 0 }}>
                   Чтобы получить клубную цену <strong>{formatRub(product.memberPrice)}</strong> и баллы{' '}
-                  <strong>{formatPv(product.pv)}</strong>, пройдите бесплатную регистрацию по ссылке Юлии (ID{' '}
-                  {siteConfig.owner.sponsorId}) или добавьте товар в корзину и отправьте заявку в Telegram.
+                  <strong>{formatPv(product.pv)}</strong>, пройдите бесплатную регистрацию по ссылке Юлии
+                  или добавьте товар в корзину и отправьте заявку в Telegram.
                 </p>
               </div>
             )}

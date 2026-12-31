@@ -14,7 +14,7 @@ export default function RegGuideSection({ onNotify }) {
         <div className="section-head">
           <div>
             <div className="section-eyebrow">Прямая официальная регистрация · 0 ₽</div>
-            <h2 className="section-title">Как оформить заказ через ID {owner.sponsorId}</h2>
+            <h2 className="section-title">Как оформить заказ и получить скидку</h2>
             <p className="section-sub">
               В отличие от шаблонных сайтов, мы не собираем ваши паспортные данные и ИНН на стороннем сервере — переход идёт напрямую на официальный портал Atomy Russia (EasyReg v2).
             </p>

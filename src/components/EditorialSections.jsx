@@ -63,7 +63,7 @@ export function PromoBanner({ onOpenQuiz }) {
             </span>
             <h2>Получите свой ID Atomy за 2 минуты и экономьте на каждом заказе</h2>
             <p>
-              Никаких ежемесячных обязательных покупок. ID {siteConfig.owner.sponsorId} подставляется автоматически.
+              Никаких ежемесячных обязательных покупок. Поддержка Юлии подключается автоматически.
             </p>
             <ul className="promo-list">
               <li><Check size={16} color="#7ee0ff" /> Корейская косметика и уход</li>
@@ -365,7 +365,7 @@ export function ConsultantSection() {
                   openExternal(owner.easyRegUrl);
                 }}
               >
-                Регистрация · ID {owner.sponsorId}
+                Регистрация · 0 ₽
               </button>
             </div>
             {!tgUrl && (
@@ -432,7 +432,7 @@ export function FinalCtaSection({ onOpenCart }) {
             Готовы попробовать Atomy без переплат?
           </h2>
           <p style={{ margin: '0 auto 24px', maxWidth: 560, fontSize: 15.5, color: 'var(--atomy-text-secondary)' }}>
-            Откройте бесплатный личный кабинет под ID {siteConfig.owner.sponsorId} или отправьте свою подборку Юлии в Telegram.
+            Откройте бесплатный личный кабинет за пару минут или отправьте свою подборку Юлии в Telegram.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
             <button

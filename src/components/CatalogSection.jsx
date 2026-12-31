@@ -68,7 +68,9 @@ export default function CatalogSection({
         <div className="section-head">
           <div>
             <div className="section-eyebrow">Официальная номенклатура · {products.length}</div>
-            <h2 className="section-title">Каталог товаров Atomy</h2>
+            <h2 className="section-title">
+              Каталог товаров <span style={{ color: 'var(--atomy-blue)' }}>Atomy</span>
+            </h2>
             <p className="section-sub">
               Цены до и после бесплатной регистрации открыты сразу. Собирайте подборку в корзину, смотрите экономию и баллы PV — оформление напрямую через официальный ID или через Юлию в Telegram.
             </p>

@@ -170,10 +170,10 @@ export default function App() {
                 {siteConfig.owner.rank} · {siteConfig.owner.name}
               </div>
               <h1 className="hero__title">
-                Корейский <em>Atomy</em> — с выгодой до 20% и личным сопровождением
+                Всё для красоты, здоровья и комфортной жизни — с выгодой до 20% и личным сопровождением
               </h1>
               <p className="hero__lead">
-                Полный каталог из {products.length} позиций с ценами до и после бесплатной регистрации, расчётом баллов PV, умным подбором ухода и прямой ссылкой на ID <strong>{siteConfig.owner.sponsorId}</strong>.
+                Полный каталог из {products.length} позиций с ценами до и после бесплатной регистрации, расчётом баллов PV и умным подбором ухода.
               </p>
 
               <div className="hero__cta">
@@ -205,8 +205,8 @@ export default function App() {
                   <span>рег. и ПВЗ</span>
                 </div>
                 <div className="trust-chip">
-                  <strong>{siteConfig.owner.sponsorId}</strong>
-                  <span>официальный ID</span>
+                  <strong>до 20%</strong>
+                  <span>выгода с клубом</span>
                 </div>
               </div>
             </div>

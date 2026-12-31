@@ -24,7 +24,7 @@ export function buildOrderText({ items, totalGuest, totalMember, totalPv, custom
     '',
     `До регистрации: ${formatRub(totalGuest)}`,
     `После регистрации: ${formatRub(totalMember)}`,
-    `Экономия с ID ${siteConfig.owner.sponsorId}: ${formatRub(totalGuest - totalMember)}`,
+    `Экономия после регистрации: ${formatRub(totalGuest - totalMember)}`,
     `Итого PV: ${formatPv(totalPv)}`,
   ];
   if (customerName?.trim()) lines.push(`Имя: ${customerName.trim()}`);
