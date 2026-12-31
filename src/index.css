@@ -2057,6 +2057,59 @@ button {
 /* =====================================================================
    New Year 2027 Festive Header, Hero3D Showcase & Promo Modal
    ===================================================================== */
+.slogan-bar {
+  background: var(--atomy-navy);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.slogan-bar--newyear {
+  background: linear-gradient(90deg, #061327 0%, #0f2c52 50%, #061327 100%);
+  border-bottom: 1px solid rgba(242, 203, 100, 0.28);
+}
+
+.slogan-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.slogan-bar__text {
+  background: linear-gradient(95deg, #fff6d6 0%, #f5cb64 38%, #d2f4e2 68%, #f8d0de 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.slogan-bar:not(.slogan-bar--newyear) .slogan-bar__text {
+  background: none;
+  color: #fff;
+}
+
+.slogan-bar__spark {
+  color: #f2cb64;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .slogan-bar {
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    padding: 6px 0;
+  }
+  .slogan-bar__inner {
+    gap: 6px;
+  }
+}
+
 .header--newyear {
   background: linear-gradient(95deg, #071932 0%, #0d2b52 46%, #142747 78%, #1d1e3b 100%);
   border-bottom: 1px solid rgba(242, 203, 100, 0.48);

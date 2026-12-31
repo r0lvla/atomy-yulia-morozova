@@ -31,6 +31,15 @@ export default function Header({ cartCount, onOpenCart, onOpenQuiz }) {
 
   return (
     <>
+      {siteConfig.owner.slogan && (
+        <div className={`slogan-bar ${isNewYear ? 'slogan-bar--newyear' : ''}`}>
+          <div className="container slogan-bar__inner">
+            <span className="slogan-bar__spark" aria-hidden="true">✦</span>
+            <span className="slogan-bar__text">{siteConfig.owner.slogan}</span>
+            <span className="slogan-bar__spark" aria-hidden="true">✦</span>
+          </div>
+        </div>
+      )}
       <header className={`header ${scrolled ? 'header--scrolled' : ''} ${isNewYear ? 'header--newyear' : ''}`}>
         {isNewYear && <div className="header__snow" aria-hidden="true" />}
         <div className="container header__inner">

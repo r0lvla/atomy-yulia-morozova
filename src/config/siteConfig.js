@@ -7,6 +7,7 @@ export const siteConfig = {
     name: 'Юлия Морозова',
     shortName: 'Юлия',
     rank: 'Мастер продаж Atomy',
+    slogan: 'Не будь обычным, будь выдающимся',
     statusLabel: 'Независимый партнёр Atomy',
     sponsorId: '41847547',
     easyRegUrl: 'https://m.atomy.ru/gate/join/easyreg/v2/41847547',
