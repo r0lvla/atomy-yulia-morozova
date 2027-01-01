@@ -27,7 +27,10 @@ export default function Header({ cartCount, onOpenCart, onOpenQuiz }) {
   }, []);
 
   const tgUrl = getTelegramContactUrl('Здравствуйте, Юлия! Подскажите по продукции Atomy.');
-  const isNewYear = Boolean(siteConfig.heroPromo?.enabled && siteConfig.heroPromo?.theme === 'newyear');
+  const isNewYear = Boolean(
+    siteConfig.heroPromo?.headerTheme === 'newyear' ||
+      (siteConfig.heroPromo?.enabled && siteConfig.heroPromo?.theme === 'newyear')
+  );
 
   return (
     <>

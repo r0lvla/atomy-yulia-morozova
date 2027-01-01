@@ -2473,3 +2473,182 @@ button {
     margin-top: 6px;
   }
 }
+
+/* =====================================================================
+   Lavender Silk Gift Promo (R00681 Hair Essential Oil)
+   ===================================================================== */
+.hero-visual--lavender {
+  background:
+    radial-gradient(360px 260px at 50% 34%, rgba(196, 152, 240, 0.42), transparent 72%),
+    radial-gradient(320px 220px at 80% 78%, rgba(82, 185, 255, 0.18), transparent 72%),
+    linear-gradient(160deg, #3c225c 0%, #5a3885 48%, #7a52a6 86%, #4e3170 100%);
+  border: 1px solid rgba(196, 160, 235, 0.45);
+  box-shadow: 0 24px 60px rgba(60, 34, 92, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.hero-visual__canvas--promo {
+  height: 410px;
+}
+
+.hero-visual__badge--lavender {
+  background: rgba(58, 34, 88, 0.80);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(226, 200, 255, 0.42);
+  color: #f9f0ff;
+}
+
+.hero-visual__caption--lavender {
+  background: linear-gradient(180deg, rgba(64, 38, 96, 0.94), rgba(48, 28, 74, 0.98));
+  border-top: 1px solid rgba(226, 200, 255, 0.28);
+}
+
+.hero-visual__caption--lavender strong {
+  color: #ffffff;
+}
+
+.hero-visual__caption--lavender span {
+  color: rgba(235, 222, 250, 0.88);
+}
+
+.btn--lavender {
+  background: linear-gradient(115deg, #f3e4ff 0%, #d8b8f8 50%, #f5d8e8 100%);
+  color: #341b52;
+  border: 0;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(216, 184, 248, 0.32);
+}
+
+.btn--lavender:hover {
+  background: linear-gradient(115deg, #ffffff 0%, #e4ccff 100%);
+  color: #24113b;
+}
+
+.promo-modal--lavender {
+  background: linear-gradient(180deg, #fcf9ff 0%, #ffffff 42%);
+}
+
+.promo-modal__eyebrow--lavender {
+  color: #5f3d82;
+  background: #f2eafb;
+  border-color: #d6c1ee;
+}
+
+.promo-single {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.promo-single__card {
+  display: grid;
+  grid-template-columns: 124px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: #f6f1fc;
+  border: 1px solid #dfd0f0;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.promo-single__card:hover {
+  border-color: #8c66b3;
+  box-shadow: var(--shadow-sm);
+}
+
+.promo-single__media {
+  width: 124px;
+  height: 124px;
+  border-radius: var(--radius-md);
+  background: #fff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.promo-single__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.promo-single__badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: #7b589c;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 6px;
+}
+
+.promo-single__name {
+  font-size: 19px;
+  font-weight: 700;
+  color: #3d2457;
+  margin-top: 2px;
+}
+
+.promo-single__val {
+  font-size: 13.5px;
+  color: #5e4c73;
+  margin-top: 6px;
+}
+
+.promo-single__val strong {
+  color: #6b3ea0;
+}
+
+.promo-rules {
+  list-style: none;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  border: 1px solid #e6dcef;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.promo-rules li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: #3d2457;
+  line-height: 1.45;
+}
+
+.promo-rules li svg {
+  flex-shrink: 0;
+  color: #7b589c;
+  margin-top: 2px;
+}
+
+.promo-modal__summary--lavender {
+  background: linear-gradient(120deg, #4b3169 0%, #734e99 100%);
+}
+
+@media (max-width: 680px) {
+  .hero-visual__canvas--promo {
+    height: 365px;
+  }
+  .promo-single__card {
+    grid-template-columns: 88px 1fr;
+    gap: 12px;
+  }
+  .promo-single__media {
+    width: 88px;
+    height: 88px;
+  }
+  .promo-single__name {
+    font-size: 16px;
+  }
+}

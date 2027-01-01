@@ -52,23 +52,32 @@ export const siteConfig = {
   },
 
   // Слот для периодических акций в 3D-окне Hero
-  // Регламент качества 3D и подключения: src/components/hero3d/PROMO_3D_SPEC.md
+  // Старая новогодняя сцена НЕ удалена: src/components/hero3d/models/newYear2027.js
+  // Чтобы вернуть её после акции: поставь modelId: 'newyear2027', theme: 'newyear',
+  // featuredSkus: ['R00001', 'R00227', 'R00111'], очисти rules и верни тексты ниже.
   heroPromo: {
     enabled: true,
-    id: 'newyear-2027',
-    theme: 'newyear', // включает новогоднее оформление шапки с логотипом atomy.ru
-    sku: 'R00227', // главный SKU для fallback
-    modelId: 'newyear2027', // 3D-сцена src/components/hero3d/models/newYear2027.js
-    featuredSkus: ['R00001', 'R00227', 'R00111'], // 3 товара на подиуме
-    badge: 'Новогодняя витрина · 2027',
-    title: 'Топ-3 подарка Atomy к Новому году',
-    subtitle: 'ХемоХИМ, Ампула Absolute и Аляска Е-Омега 3',
-    ctaLabel: 'К набору',
+    id: 'promo-hairoil-2027-01-02',
+    theme: 'lavender', // тема 3D-окна акции
+    headerTheme: 'newyear', // сохраняем новогоднюю шапку с логотипом atomy.ru
+    sku: 'R00681', // акционный товар-подарок
+    modelId: 'hairoil', // 3D-сцена src/components/hero3d/models/hairOilPromo.js
+    featuredSkus: ['R00681'],
+    giftLabel: 'Подарок при заказе от 9 000 ₽',
+    badge: 'Акция · 2–3 января',
+    title: 'Атоми Масло для волос в подарок',
+    subtitle: 'При покупке от 9 000 ₽ · 09:00 02.01 — 09:00 03.01 (МСК)',
+    ctaLabel: 'Условия',
     ctaTarget: '#promo',
     fullDescription:
-      'Праздничная тройка бестселлеров Atomy: легендарный комплекс для иммунитета Атоми ХемоХИМ (R00001), культовая кобальтовая ампула Absolute CellActive (R00227) и очищенный рыбий жир Аляска Е-Омега 3 (R00111). Можно добавить любой товар отдельно или собрать всю подборку одним нажатием — с клубной ценой и начислением PV.',
-    endsAt: '2027-01-15',
-    glowAccent: '#f2cb64',
+      '🎁 Начинаем новый год с подарков от Атоми! При покупке на сайте atomy.ru на сумму от 9 000 рублей получите Атоми Масло для волос (R00681) в подарок.',
+    rules: [
+      { icon: 'calendar', text: 'Акция действует с 09:00 2 января до 09:00 3 января (МСК).' },
+      { icon: 'box', text: 'Все склады участвуют в акции.' },
+      { icon: 'gift', text: 'Один подарок на каждый чек покупки от 9 000 ₽.' },
+    ],
+    endsAt: '2027-01-03T09:00:00+03:00',
+    glowAccent: '#a87fd4',
   },
 
   media: {

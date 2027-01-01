@@ -3,11 +3,11 @@ import { ArrowRight, Rotate3d, Sparkles } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 
 const AMPOULE_IMG_URL = 'https://image.atomy.ru/480_480/RU/goods/R00227/org/634/250523000041634.png';
+const HAIROIL_IMG_URL = 'https://image.atomy.ru/480_480/RU/goods/R00681/org/497/250523000042497.jpg';
 
 /**
- * Hero3D showcase supporting both the default R00227 ampoule and active `heroPromo`
- * 3D scenes (e.g. `modelId: 'newyear2027'`). Uses real official product photos as 2D
- * fallback when WebGL is disabled or `prefers-reduced-motion` is set.
+ * Hero3D showcase supporting default R00227 ampoule and active `heroPromo`
+ * 3D scenes (`newyear2027`, `hairoil`). Uses official product photos as 2D fallback.
  */
 export default function Hero3D({ onJumpToCatalog, onOpenPromo }) {
   const canvasRef = useRef(null);
@@ -16,6 +16,7 @@ export default function Hero3D({ onJumpToCatalog, onOpenPromo }) {
   const promo = siteConfig.heroPromo;
   const isPromoActive = Boolean(promo?.enabled);
   const isNewYear = Boolean(isPromoActive && promo.modelId === 'newyear2027');
+  const isHairOil = Boolean(isPromoActive && promo.modelId === 'hairoil');
 
   useEffect(() => {
     if (!siteConfig.features.enableHero3D) {
@@ -66,6 +67,29 @@ export default function Hero3D({ onJumpToCatalog, onOpenPromo }) {
             rafId = requestAnimationFrame(animateNY);
           };
           animateNY();
+          cleanup = () => {
+            cancelAnimationFrame(rafId);
+            built.dispose();
+            renderer.dispose();
+          };
+          return;
+        }
+
+        // --- Branch 1b: R00681 Hair Essential Oil Gift Promo Scene ---
+        if (isHairOil) {
+          const { buildHairOilPromoScene } = await import('./hero3d/models/hairOilPromo.js');
+          if (disposed) {
+            renderer.dispose();
+            return;
+          }
+          const built = buildHairOilPromoScene(THREE, renderer, canvas);
+          const animateOil = () => {
+            if (disposed) return;
+            built.update();
+            renderer.render(built.scene, built.camera);
+            rafId = requestAnimationFrame(animateOil);
+          };
+          animateOil();
           cleanup = () => {
             cancelAnimationFrame(rafId);
             built.dispose();
@@ -492,7 +516,7 @@ export default function Hero3D({ onJumpToCatalog, onOpenPromo }) {
       disposed = true;
       cleanup?.();
     };
-  }, [isNewYear]);
+  }, [isNewYear, isHairOil]);
 
   const handleCta = () => {
     if (isPromoActive && promo.ctaTarget === '#promo' && onOpenPromo) {
@@ -502,15 +526,33 @@ export default function Hero3D({ onJumpToCatalog, onOpenPromo }) {
     onJumpToCatalog?.();
   };
 
+  const visualThemeClass = isNewYear
+    ? 'hero-visual--newyear'
+    : isHairOil
+      ? 'hero-visual--lavender'
+      : '';
+  const badgeThemeClass = isNewYear
+    ? 'hero-visual__badge--newyear'
+    : isHairOil
+      ? 'hero-visual__badge--lavender'
+      : '';
+  const captionThemeClass = isNewYear
+    ? 'hero-visual__caption--newyear'
+    : isHairOil
+      ? 'hero-visual__caption--lavender'
+      : '';
+  const btnThemeClass = isNewYear
+    ? 'btn--gold-holo'
+    : isHairOil
+      ? 'btn--lavender'
+      : 'btn--outline-blue';
+  const iconColor = isNewYear ? '#f5cf6e' : isHairOil ? '#7b589c' : '#00b5ef';
+
   return (
-    <div className={`hero-visual ${isNewYear ? 'hero-visual--newyear' : ''}`}>
-      <div className={`hero-visual__badge ${isNewYear ? 'hero-visual__badge--newyear' : ''}`}>
-        {fallback ? (
-          <Sparkles size={13} color={isNewYear ? '#f5cf6e' : '#00b5ef'} />
-        ) : (
-          <Rotate3d size={13} color={isNewYear ? '#f5cf6e' : '#00b5ef'} />
-        )}
-        {isNewYear
+    <div className={`hero-visual ${visualThemeClass}`}>
+      <div className={`hero-visual__badge ${badgeThemeClass}`}>
+        {fallback ? <Sparkles size={13} color={iconColor} /> : <Rotate3d size={13} color={iconColor} />}
+        {isNewYear || isHairOil
           ? `${promo.badge} · покрутите 3D`
           : fallback
             ? 'Оригинал R00227'
@@ -520,8 +562,8 @@ export default function Hero3D({ onJumpToCatalog, onOpenPromo }) {
       {fallback ? (
         <div className="hero-fallback" style={{ padding: 0, width: '100%', height: '100%' }}>
           <img
-            src={isNewYear ? './assets/promo/hemohim-front.jpg' : AMPOULE_IMG_URL}
-            alt={isNewYear ? promo.title : 'Атоми Абсолют СеллАктив Ампула (R00227)'}
+            src={isHairOil ? HAIROIL_IMG_URL : isNewYear ? './assets/promo/hemohim-front.jpg' : AMPOULE_IMG_URL}
+            alt={isPromoActive ? promo.title : 'Атоми Абсолют СеллАктив Ампула (R00227)'}
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             referrerPolicy="no-referrer"
           />
@@ -529,26 +571,24 @@ export default function Hero3D({ onJumpToCatalog, onOpenPromo }) {
       ) : (
         <canvas
           ref={canvasRef}
-          className={`hero-visual__canvas ${isNewYear ? 'hero-visual__canvas--newyear' : ''}`}
+          className={`hero-visual__canvas ${isNewYear || isHairOil ? 'hero-visual__canvas--promo' : ''}`}
           aria-label={
-            isNewYear
-              ? 'Интерактивная новогодняя 3D-витрина Atomy 2027: ёлка, Щелкунчик, ХемоХИМ, Ампула Absolute, Аляска Е-Омега 3'
-              : 'Интерактивная 3D-модель Атоми Абсолют СеллАктив Ампула R00227'
+            isHairOil
+              ? 'Интерактивная 3D-модель Атоми Масло для волос (R00681) — подарок при заказе от 9 000 ₽'
+              : isNewYear
+                ? 'Интерактивная новогодняя 3D-витрина Atomy 2027: ёлка, Щелкунчик, ХемоХИМ, Ампула Absolute, Аляска Е-Омега 3'
+                : 'Интерактивная 3D-модель Атоми Абсолют СеллАктив Ампула R00227'
           }
         />
       )}
 
-      <div className={`hero-visual__caption ${isNewYear ? 'hero-visual__caption--newyear' : ''}`}>
+      <div className={`hero-visual__caption ${captionThemeClass}`}>
         <div>
-          <strong>{isNewYear ? promo.title : 'Atomy Absolute CellActive Ampoule · R00227'}</strong>
-          <span>{isNewYear ? promo.subtitle : 'Официальный каталог с двумя ценами и баллами PV'}</span>
+          <strong>{isPromoActive ? promo.title : 'Atomy Absolute CellActive Ampoule · R00227'}</strong>
+          <span>{isPromoActive ? promo.subtitle : 'Официальный каталог с двумя ценами и баллами PV'}</span>
         </div>
-        <button
-          type="button"
-          className={`btn btn--sm ${isNewYear ? 'btn--gold-holo' : 'btn--outline-blue'}`}
-          onClick={handleCta}
-        >
-          {isNewYear ? promo.ctaLabel : 'В каталог'} <ArrowRight size={14} />
+        <button type="button" className={`btn btn--sm ${btnThemeClass}`} onClick={handleCta}>
+          {isPromoActive ? promo.ctaLabel : 'В каталог'} <ArrowRight size={14} />
         </button>
       </div>
     </div>
